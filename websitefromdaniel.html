@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>High School Path for Careers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background-color: #f2f2f2;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+
+        .result {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Plan Your High School Path</h1>
+    <div class="container">
+        <label for="career">Choose a career:</label>
+        <select id="career" onchange="showPath()">
+            <option value="">-- Select a career --</option>
+            <option value="doctor">Doctor</option>
+            <option value="engineer">Engineer</option>
+            <option value="teacher">Teacher</option>
+            <option value="artist">Artist</option>
+            <option value="software">Software Developer</option>
+            <option value="lawyer">Lawyer</option>
+            <option value="nurse">Nurse</option>
+            <option value="pilot">Pilot</option>
+            <option value="entrepreneur">Entrepreneur</option>
+        </select>
+
+        <div id="pathResult" class="result" style="display:none;"></div>
+    </div>
+
+    <script>
+        const careerPaths = {
+            doctor: {
+                courses: [
+                    "Biology",
+                    "Chemistry",
+                    "Physics",
+                    "Advanced Math (e.g. Pre-Calculus)",
+                    "AP or IB Science Courses"
+                ],
+                extracurriculars: [
+                    "Volunteering at hospitals or clinics",
+                    "Science club",
+                    "HOSA",
+                    "Shadowing medical professionals"
+                ],
+                tips: "Focus on science-heavy subjects and maintain a strong GPA. Consider summer medical programs or internships."
+            },
+            engineer: {
+                courses: [
+                    "Physics",
+                    "Calculus",
+                    "Computer Science",
+                    "Engineering Design",
+                    "Chemistry"
+                ],
+                extracurriculars: [
+                    "Robotics club",
+                    "Math team",
+                    "Science fair participation",
+                    "Engineering summer camps"
+                ],
+                tips: "Build a strong foundation in math and physics. Get hands-on experience through projects and competitions."
+            },
+            teacher: {
+                courses: [
+                    "English",
+                    "Psychology",
+                    "History or relevant subject area",
+                    "Public Speaking",
+                    "Child Development"
+                ],
+                extracurriculars: [
+                    "Tutoring or mentoring programs",
+                    "Volunteering at schools",
+                    "Student government",
+                    "Education-related clubs"
+                ],
+                tips: "Develop strong communication and leadership skills. Volunteer with kids or at schools to gain real experience."
+            },
+            artist: {
+                courses: [
+                    "Art (drawing, painting, digital)",
+                    "Graphic Design",
+                    "Photography",
+                    "Art History",
+                    "Creative Writing"
+                ],
+                extracurriculars: [
+                    "Art club",
+                    "School newspaper or yearbook",
+                    "Community art shows",
+                    "Portfolio building"
+                ],
+                tips: "Build a strong portfolio and experiment with different styles. Attend workshops or summer art programs."
+            },
+            software: {
+                courses: [
+                    "Computer Science",
+                    "Mathematics (Algebra to Calculus)",
+                    "Physics",
+                    "AP Computer Science",
+                    "Web Development"
+                ],
+                extracurriculars: [
+                    "Coding clubs or hackathons",
+                    "Building personal software projects",
+                    "Online coding courses",
+                    "Internships or freelance projects"
+                ],
+                tips: "Start coding early and build projects. Participate in competitions or contribute to open-source projects."
+            },
+            lawyer: {
+                courses: [
+                    "English",
+                    "Debate or Speech",
+                    "History / Government",
+                    "Psychology",
+                    "AP US Government & Politics"
+                ],
+                extracurriculars: [
+                    "Debate team or mock trial",
+                    "Student government",
+                    "Model United Nations",
+                    "Volunteering or interning with local legal orgs"
+                ],
+                tips: "Strong writing and speaking skills are key. Join debate or mock trial and learn how to think critically and argue effectively."
+            },
+            nurse: {
+                courses: [
+                    "Biology",
+                    "Chemistry",
+                    "Health Science",
+                    "Anatomy & Physiology",
+                    "Math (Algebra & Statistics)"
+                ],
+                extracurriculars: [
+                    "Health-related volunteering",
+                    "Red Cross club or HOSA",
+                    "Babysitting/elder care",
+                    "Part-time jobs in healthcare settings"
+                ],
+                tips: "Develop compassion and people skills early. Consider getting CPR or first-aid certified while still in high school."
+            },
+            pilot: {
+                courses: [
+                    "Physics",
+                    "Math (especially Algebra & Trigonometry)",
+                    "Geography",
+                    "Computer Science",
+                    "Engineering (if available)"
+                ],
+                extracurriculars: [
+                    "Civil Air Patrol or aviation clubs",
+                    "Flight simulator or model airplane clubs",
+                    "Scouting (especially with aviation merit badges)",
+                    "Part-time work or internships at airports"
+                ],
+                tips: "Start flight training early if possible. Consider joining Civil Air Patrol or taking ground school classes."
+            },
+            entrepreneur: {
+                courses: [
+                    "Business/Entrepreneurship",
+                    "Economics",
+                    "Math (especially Finance & Statistics)",
+                    "Marketing",
+                    "Computer Science"
+                ],
+                extracurriculars: [
+                    "Starting your own small business or online store",
+                    "Business club or DECA",
+                    "School fundraising activities",
+                    "Internships with local startups"
+                ],
+                tips: "Be proactive. Start something—even small—early. Learn about finance, leadership, and digital tools like e-commerce platforms."
+            }
+        };
+
+        function showPath() {
+            const career = document.getElementById("career").value;
+            const resultDiv = document.getElementById("pathResult");
+
+            if (!careerPaths[career]) {
+                resultDiv.style.display = "none";
+                return;
+            }
+
+            const path = careerPaths[career];
+
+            resultDiv.innerHTML = `
+                <div class="label">Recommended Courses:</div>
+                <ul>${path.courses.map(course => `<li>${course}</li>`).join("")}</ul>
+                <div class="label">Extracurricular Activities:</div>
+                <ul>${path.extracurriculars.map(activity => `<li>${activity}</li>`).join("")}</ul>
+                <div class="label">Tips:</div>
+                <p>${path.tips}</p>
+            `;
+            resultDiv.style.display = "block";
+        }
+    </script>
+</body>
+</html>
